@@ -10,16 +10,14 @@ fi
 
 docker_cmd=(docker)
 if ! docker info >/dev/null 2>&1; then
-  docker_cmd=(sudo --preserve-env=N8N_PORT,POSTGRES_PORT docker)
+  docker_cmd=(sudo --preserve-env=N8N_PORT docker)
 fi
 
 mkdir -p backups
 destino=$(mktemp -d "backups/$(date +%Y%m%d-%H%M%S)-XXXXXX")
 trap 'rm -rf -- "$destino"' EXIT
 
-for base in n8n riesgos; do
-  "${docker_cmd[@]}" compose exec -T postgres pg_dump -U n8n -d "$base" -Fc > "$destino/$base.dump"
-done
+"${docker_cmd[@]}" compose exec -T postgres pg_dump -U n8n -d n8n -Fc > "$destino/n8n.dump"
 cat .env > "$destino/.env"
 
 trap - EXIT

@@ -21,6 +21,5 @@ description: Instala y verifica n8n local en Ubuntu 24.04 con WSL2. Resuelve pro
 
 - **Permisos de Docker.** Si ya te añadieron al grupo, ejecuta `newgrp docker` o abre una sesión nueva de Ubuntu. El script puede usar `sudo docker` mientras tanto.
 - **Docker detenido.** Revisa `sudo systemctl status docker`. Con systemd activo, puedes iniciarlo con `sudo systemctl start docker`.
-- **Puerto ocupado.** Prueba `N8N_PORT=15678 POSTGRES_PORT=15432 ./scripts/setup.sh`. Cambia también la URL de n8n, el endpoint MCP y el puerto de DBeaver. Los puertos internos siguen siendo `5678` y `5432`.
+- **Puerto ocupado.** Prueba `N8N_PORT=15678 ./scripts/setup.sh` y usa el nuevo puerto en el navegador y en la configuración de MCP.
 - **Sin respuesta en healthz.** Usa el puerto publicado y revisa `docker compose logs n8n postgres`. Si Docker necesita permisos, ejecuta el comando con `sudo`.
-- **Falta la tabla de práctica.** Postgres ejecuta los scripts de `db/init/` solo al crear el volumen de datos. Revisa los logs de la primera inicialización. Conserva los volúmenes que tengan datos.

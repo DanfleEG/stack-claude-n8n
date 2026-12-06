@@ -18,7 +18,7 @@ if ! docker info >/dev/null 2>&1; then
   if ! id -nG | grep -qw docker; then
     sudo usermod -aG docker "$USER"
   fi
-  docker_cmd=(sudo --preserve-env=N8N_PORT,POSTGRES_PORT docker)
+  docker_cmd=(sudo --preserve-env=N8N_PORT docker)
   if ! "${docker_cmd[@]}" info >/dev/null 2>&1; then
     sudo systemctl start docker
   fi
@@ -35,13 +35,10 @@ if [[ ! -e .env ]]; then
   env_tmp=$(mktemp .env.tmp.XXXXXX)
   trap 'rm -f -- "$env_tmp"' EXIT
   postgres_password=$(openssl rand -hex 24)
-  riesgos_password=$(openssl rand -hex 24)
   encryption_key=$(openssl rand -hex 32)
   cat > "$env_tmp" <<EOF
 N8N_PORT=5678
-POSTGRES_PORT=5432
 POSTGRES_PASSWORD=$postgres_password
-RIESGOS_PASSWORD=$riesgos_password
 N8N_ENCRYPTION_KEY=$encryption_key
 EOF
   if ! ln -T -- "$env_tmp" .env && [[ ! -f .env ]]; then
@@ -57,7 +54,7 @@ printf 'Esperando a n8n en %s/healthz\n' "$n8n_url"
 for ((intento = 1; intento <= 60; intento++)); do
   if curl --fail --silent --max-time 2 --output /dev/null "$n8n_url/healthz"; then
     printf 'Abre %s en Windows y crea la cuenta de administrador.\n' "$n8n_url"
-    printf 'Sigue el README para activar la licencia, conectar Claude y probar la base riesgos.\n'
+    printf 'Sigue el README para activar la licencia, conectar Claude y crear tu primer workflow.\n'
     exit 0
   fi
   sleep 2
