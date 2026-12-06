@@ -3,7 +3,8 @@ set -euo pipefail
 
 temporal=$(mktemp -d)
 trap 'rm -rf -- "$temporal"' EXIT
-git clone --depth 1 https://github.com/n8n-io/skills "$temporal/skills-n8n"
+git clone https://github.com/n8n-io/skills "$temporal/skills-n8n"
+git -C "$temporal/skills-n8n" checkout --detach "${N8N_SKILLS_REF:-626f50fd}"
 
 shopt -s nullglob
 skills=("$temporal"/skills-n8n/skills/*/SKILL.md)
@@ -16,4 +17,8 @@ mkdir -p "$HOME/.claude/skills"
 for archivo in "${skills[@]}"; do
   cp -R -- "${archivo%/*}" "$HOME/.claude/skills/"
 done
-printf 'Skills oficiales instalados en ~/.claude/skills.\n'
+printf 'Skills oficiales instalados en ~/.claude/skills:\n'
+for archivo in "${skills[@]}"; do
+  carpeta=${archivo%/*}
+  printf '  %s\n' "${carpeta##*/}"
+done

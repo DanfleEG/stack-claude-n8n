@@ -20,9 +20,9 @@ Objetivo: en una sesión de ~60-90 min queda con n8n profesional en su PC y cone
   `{"mcpServers":{"n8n":{"command":"npx","args":["-y","supergateway","--streamableHttp","http://localhost:5678/mcp-server/http","--header","authorization:Bearer <TOKEN>"]}}}` y reiniciar Claude Desktop por completo (también desde la bandeja).
 - Skills oficiales de n8n para Claude Code: repo `https://github.com/n8n-io/skills` (carpeta `skills/*`). Instalar clonando y copiando cada carpeta a `~/.claude/skills/` (no depende de Node).
 - Advertencias de banca: no usar datos reales de clientes en el laptop ni mandarlos a LLMs externos; el laptop corporativo puede bloquear WSL/virtualización: probar en PC personal o pedir a TI. Respaldar `.env` (sin N8N_ENCRYPTION_KEY se pierden las credenciales guardadas).
-- Repo URL todavía no existe: usar el marcador `<URL-DEL-REPO>`.
+- URL del repositorio: `https://github.com/DanfleEG/stack-claude-n8n`.
 
-## Estructura del repo (en /home/danflea/cursos/n8n-course)
+## Estructura del repo
 - README.md: qué es y 5 pasos.
 - CLAUDE.md: instrucciones para el Claude Code del alumno: si el usuario pide "instala todo", correr `scripts/setup.sh`, verificar, y luego guiarlo con los skills del proyecto. Explicar en lenguaje simple.
 - docker-compose.yml, .env.example, .gitignore
